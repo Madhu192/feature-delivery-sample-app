@@ -1,0 +1,12 @@
+{
+  "name": "feature-delivery-sample-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Small sample app that the AI Feature Delivery POC hands features to.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  }
+}
