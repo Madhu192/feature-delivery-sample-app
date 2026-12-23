@@ -35,6 +35,10 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.OPENROUTER_API_KEY }}
+          # OpenRouter model ids differ from Anthropic's.
+          claude_args: --model anthropic/claude-opus-5.5
+          # Temporary, to see the real error while setting up. Remove once it works.
+          show_full_output: true
         env:
           ANTHROPIC_BASE_URL: https://openrouter.ai/api
           ANTHROPIC_AUTH_TOKEN: ${{ secrets.OPENROUTER_API_KEY }}
