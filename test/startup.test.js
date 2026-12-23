@@ -69,7 +69,6 @@ test("ST-1: JSON null stops startup with an Invalid package.json error", () => {
 const invalidFieldCases = [
   ["name missing", '{"type":"module","version":"1.0.0"}', "name"],
   ["name empty", valid({ name: "" }), "name"],
-  ["name a number", valid({ name: 42 }), "name"],
   ["version missing", '{"type":"module","name":"app"}', "version"],
   ["version empty", valid({ version: "" }), "version"],
   ["version a number", valid({ version: 1 }), "version"],
@@ -83,3 +82,13 @@ for (const [label, contents, field] of invalidFieldCases) {
     assert.ok(result.stderr.includes(`"${field}" must be a non-empty string`));
   });
 }
+
+test("ST-1: name a number stops startup and names package.json", () => {
+  // Node rejects a non-string "name" in package.json itself
+  // ("Invalid package config"), before any app code runs, so the app's own
+  // message is never printed for this case. loadAppInfo is covered by its unit test.
+  const result = runWithPackageJson(valid({ name: 42 }));
+  assertStartupFailed(result);
+  assert.match(result.stderr, /Invalid package config/);
+  assert.match(result.stderr, /package\.json/);
+});
