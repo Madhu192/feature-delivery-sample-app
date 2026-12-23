@@ -1,9 +1,25 @@
 import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadAppInfo } from "./app-info.js";
+
+// Read once at module load, so a bad or missing package.json stops startup
+// before anything listens. The error is not caught on purpose.
+const appInfo = loadAppInfo(
+  path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "package.json"),
+);
+const versionBody = JSON.stringify(appInfo);
 
 /** Creates the HTTP server. Features from the POC are added here. */
 export function createApp() {
   return http.createServer((req, res) => {
     const url = new URL(req.url ?? "/", "http://localhost");
+
+    if (req.method === "GET" && url.pathname === "/version") {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(versionBody);
+      return;
+    }
 
     if (req.method === "GET" && url.pathname === "/health") {
       res.writeHead(200, { "Content-Type": "application/json" });
