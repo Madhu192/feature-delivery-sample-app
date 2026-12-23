@@ -42,3 +42,5 @@ jobs:
         env:
           ANTHROPIC_BASE_URL: https://openrouter.ai/api
           ANTHROPIC_AUTH_TOKEN: ${{ secrets.OPENROUTER_API_KEY }}
+          # Keep each request small enough for the key's remaining OpenRouter budget.
+          CLAUDE_CODE_MAX_OUTPUT_TOKENS: "16000"
