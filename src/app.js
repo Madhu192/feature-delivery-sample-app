@@ -29,7 +29,11 @@ export function createApp() {
 
     if (req.method === "GET" && url.pathname === "/") {
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-      res.end("<!doctype html><title>Sample app</title><h1>Sample app</h1>");
+      res.end(
+        "<!doctype html><title>Sample app</title><h1>Sample app</h1>" +
+          '<section><h2>Need help?</h2><p>Email us at <a href="mailto:support@example.com">support@example.com</a></p>' +
+          "<p>Support hours: Monday to Friday, 9 am to 6 pm IST</p></section>",
+      );
       return;
     }
 
