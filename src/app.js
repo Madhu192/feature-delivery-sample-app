@@ -2,6 +2,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadAppInfo } from "./app-info.js";
+import { handleFaq } from "./faq.js";
 
 // Read once at module load, so a bad or missing package.json stops startup
 // before anything listens. The error is not caught on purpose.
@@ -47,6 +48,8 @@ export function createApp() {
       );
       return;
     }
+
+    if (req.method === "GET" && url.pathname === "/faq") return handleFaq(res);
 
     res.writeHead(404, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ error: "Not found" }));
