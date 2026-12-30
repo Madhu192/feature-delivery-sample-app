@@ -39,7 +39,10 @@ test("TC-5: email line text is exact, with a space before the address", () => {
 });
 
 test("TC-7: link target is exactly mailto:support@example.com with no query string", () => {
-  const hrefs = [...html.matchAll(/<a href="([^"]*)"/g)].map((m) => m[1]);
+  // Scoped to the "Need help?" section; the footer adds its own /health link.
+  const start = html.indexOf("<section>");
+  const end = html.indexOf("</section>") + "</section>".length;
+  const hrefs = [...html.slice(start, end).matchAll(/<a href="([^"]*)"/g)].map((m) => m[1]);
   assert.deepEqual(hrefs, ["mailto:support@example.com"]);
 });
 
