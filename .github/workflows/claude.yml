@@ -36,7 +36,9 @@ jobs:
         with:
           anthropic_api_key: ${{ secrets.OPENROUTER_API_KEY }}
           # OpenRouter model ids differ from Anthropic's.
-          claude_args: --model anthropic/claude-haiku-5.5
+          claude_args: |
+            --model anthropic/claude-haiku-5.5
+            --allowedTools "Bash(npm test),Bash(npm run test),Bash(node --test:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(git status),Bash(git diff:*),Bash(git checkout:*),Bash(git branch:*)"
           # Temporary, to see the real error while setting up. Remove once it works.
           show_full_output: true
         env:
