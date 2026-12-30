@@ -38,6 +38,16 @@ export function createApp() {
       return;
     }
 
+    if (req.method === "GET" && url.pathname === "/about") {
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      res.end(
+        "<!doctype html><title>About</title><h1>About</h1>" +
+          "<p>This sample app is used to demo AI-assisted feature delivery.</p>" +
+          '<a href="/">Back to home</a>',
+      );
+      return;
+    }
+
     res.writeHead(404, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ error: "Not found" }));
   });
